@@ -16,8 +16,8 @@ export const CURRENT_MILESTONE = "M1" as const;
 /** M2 flips this when real trial entitlements work. Controls "Start free" vs "Explore demo". */
 export const SIGNUP_OPEN = false;
 
-/** M3 flips this only when owner-approved prices and enforced entitlements pass. */
-export const PRICING_LIVE = false;
+/** Owner-approved prices (Dec 2026, matching the Paddle catalog) are shown on the site. */
+export const PRICING_LIVE = true;
 
 export const features = {
   discovery: { label: "Business discovery (OpenStreetMap)", availability: "beta", target: "M2" },

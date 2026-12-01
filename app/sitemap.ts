@@ -8,6 +8,6 @@ const UPDATED = new Date("2026-11-09");
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${brand.siteUrl}/`, lastModified: UPDATED, changeFrequency: "weekly", priority: 1 },
-    ...["privacy", "terms", "acceptable-use"].map((d) => ({ url: `${brand.siteUrl}/legal/${d}`, lastModified: UPDATED, changeFrequency: "monthly" as const, priority: 0.5 })),
+    ...["privacy", "terms", "refunds", "acceptable-use"].map((d) => ({ url: `${brand.siteUrl}/legal/${d}`, lastModified: UPDATED, changeFrequency: "monthly" as const, priority: 0.5 })),
   ];
 }

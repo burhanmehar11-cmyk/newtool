@@ -1,4 +1,5 @@
 import { brand } from "@/config/brand";
+import { plans } from "@/config/plans";
 import { faqs } from "@/lib/faq";
 import { trialDays } from "@/lib/admin";
 
@@ -41,12 +42,19 @@ export function homepageJsonLd() {
           "Only businesses with a public email on their own website",
           "Website research showing what each business could improve",
           "AI-written first emails based on each business's own website",
-          "Campaigns with follow-ups sent from your own Gmail after you approve them",
+          "Campaigns with follow-ups sent from your own mailbox after you approve them",
           "Reply inbox sorted into interested, not interested and out of office",
           "Team workspaces with admin, member and viewer roles",
           "CSV import and export, REST API, webhooks and MCP for AI agents",
         ],
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: `${trialDays()}-day free trial, no card needed. Paid plans to be announced.` },
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "USD",
+          lowPrice: String(Math.min(...plans.map((p) => p.monthlyPriceUsd ?? Infinity))),
+          highPrice: String(Math.max(...plans.map((p) => p.monthlyPriceUsd ?? 0))),
+          offerCount: plans.length,
+          description: `${trialDays()}-day free trial, no card needed. Then ${plans.map((p) => `${p.name} $${p.monthlyPriceUsd}/month`).join(", ")}.`,
+        },
         publisher: { "@id": `${url}#organization` },
       },
       {

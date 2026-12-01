@@ -7,7 +7,7 @@ import { brand } from "@/config/brand";
  * the scopes the app requests (lib/auth/oidc.ts; mailboxes use App Passwords, not Gmail scopes).
  */
 
-export const LEGAL_UPDATED = "November 5, 2026";
+export const LEGAL_UPDATED = "December 1, 2026";
 
 type Doc = { title: string; intro: string; sections: { h: string; p: string[] }[] };
 
@@ -81,7 +81,7 @@ export const legalDocs: Record<string, Doc> = {
       {
         h: "6. Who we share information with",
         p: [
-          "Service providers that process data for us to run the Service: Vercel (hosting), Neon (database), Google (sign-in, Google Maps Places API and, if enabled, the Gemini API), OpenStreetMap services (the search area and business type you enter), and our email delivery provider for account emails.",
+          "Service providers that process data for us to run the Service: Vercel (hosting), Neon (database), Google (sign-in, Google Maps Places API and, if enabled, the Gemini API), OpenStreetMap services (the search area and business type you enter), and our email delivery provider for account emails. If you buy a plan, Paddle.com (our reseller and Merchant of Record) processes the payment and your billing details under its own privacy policy; we receive your subscription status and a customer ID, not your card details.",
           "Business websites you research receive a normal web request from our server, identified as a bot.",
           "We may disclose information if required by law, to protect rights and safety, or as part of a merger or acquisition, in which case this policy continues to apply to it.",
           "We do not sell or rent personal information.",
@@ -152,8 +152,8 @@ export const legalDocs: Record<string, Doc> = {
       {
         h: "2. The Service",
         p: [
-          `${name} helps you find local businesses, research their public websites, find their public business email addresses, write personal emails (yourself, with the built-in AI writer, or with your own AI agent), and send them from a Gmail account you connect, after you review and approve them.`,
-          "Features may change as we improve the Service. Access may currently be by invitation.",
+          `${name} helps you find local businesses, research their public websites, find their public business email addresses, write personal emails (yourself, with the built-in AI writer, or with your own AI agent), and send them from your own mailbox (for example Gmail, Google Workspace, Zoho or any IMAP/SMTP mailbox you connect) after you review and approve them.`,
+          "Features may change as we improve the Service.",
         ],
       },
       {
@@ -173,7 +173,7 @@ export const legalDocs: Record<string, Doc> = {
       {
         h: "5. Third-party services",
         p: [
-          "The Service uses third-party services, including Google Maps, Gmail and, if enabled, Google's Gemini API. Your use of Google Maps features is also subject to the Google Maps/Google Earth Additional Terms of Service (https://maps.google.com/help/terms_maps/) and the Google Privacy Policy (https://policies.google.com/privacy). Business listings and website content belong to their owners.",
+          "The Service uses third-party services, including Google Maps, your mailbox provider and, if enabled, Google's Gemini API. Your use of Google Maps features is also subject to the Google Maps/Google Earth Additional Terms of Service (https://maps.google.com/help/terms_maps/) and the Google Privacy Policy (https://policies.google.com/privacy). Business listings and website content belong to their owners.",
         ],
       },
       {
@@ -181,8 +181,14 @@ export const legalDocs: Record<string, Doc> = {
         p: ["AI-written drafts are suggestions. Review every message before you approve it; you are responsible for what you send."],
       },
       {
-        h: "7. Fees",
-        p: ["If paid plans are introduced, prices and terms will be shown before you are charged, and you will choose whether to subscribe. We will not charge you without your agreement."],
+        h: "7. Plans, payment and cancellation",
+        p: [
+          "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries related to payment and handles returns. Paddle's Buyer Terms (https://www.paddle.com/legal/checkout-buyer-terms) apply to your purchase.",
+          "Plans and prices are shown on our pricing page (Starter, Growth and Agency, billed monthly in US dollars). Sales tax or VAT is added at checkout where it applies. Every workspace starts with a free trial; no card is needed for the trial, and you are only charged if you choose a plan.",
+          "Subscriptions renew automatically each month until cancelled. You can cancel at any time from Billing in the app (or by emailing us); you keep access until the end of the period you have paid for and are not charged again.",
+          "If we change a plan's price, we will tell you at least 30 days before it applies to your subscription, and you can cancel before then.",
+          "Refunds are described in our Refund & cancellation policy (https://locenti.com/legal/refunds).",
+        ],
       },
       {
         h: "8. Suspension and termination",
@@ -205,6 +211,42 @@ export const legalDocs: Record<string, Doc> = {
         p: [`These terms are governed by the laws of ${brand.legalCountry ?? "the country where the operator is based"}, without affecting any mandatory consumer protections where you live.`],
       },
       { h: "13. Contact", p: [`${contact}`] },
+    ],
+  },
+  refunds: {
+    title: "Refund & cancellation policy",
+    intro: `How cancelling and refunds work for ${name} subscriptions. Payments are processed by Paddle.com, our reseller and Merchant of Record, so refunds are issued by Paddle to your original payment method.`,
+    sections: [
+      {
+        h: "1. Free trial",
+        p: ["Every workspace starts with a free trial. No card is needed and nothing is charged during the trial. If you don't choose a plan, the trial simply ends; your data stays available to view."],
+      },
+      {
+        h: "2. Cancelling",
+        p: [
+          "You can cancel your subscription at any time: Billing in the app → Cancel subscription, or email us and we will cancel it for you.",
+          "Cancelling stops future renewals. You keep access to your plan until the end of the billing period you have already paid for, and you are not charged again.",
+        ],
+      },
+      {
+        h: "3. 14-day money-back guarantee",
+        p: [
+          `If you are not happy with ${name}, ask for a refund within 14 days of your first payment for a plan and we will refund that payment in full, no questions asked.`,
+          "Monthly renewals after the first payment are not refunded, but you can cancel at any time to stop the next renewal.",
+          "We may also refund in other cases, for example a duplicate charge or a charge made after you cancelled. Nothing in this policy limits any refund right you have under the consumer law where you live, or under Paddle's Buyer Terms.",
+        ],
+      },
+      {
+        h: "4. How to ask for a refund",
+        p: [
+          `Email ${email} from the address on your account with the receipt or order number, or contact Paddle through the link in your receipt (https://paddle.net). Refunds go back to the original payment method, usually within 5 to 10 business days depending on your bank.`,
+        ],
+      },
+      {
+        h: "5. Changing plans",
+        p: ["You can move to another plan at any time from Billing. The change and any price difference are shown at checkout before you confirm."],
+      },
+      { h: "6. Contact", p: [`${contact}`] },
     ],
   },
   "acceptable-use": {

@@ -33,7 +33,13 @@ export function Pricing() {
               <p className={cn("mt-2 min-h-12 text-sm leading-6", p.highlight ? "text-fog" : "text-slate")}>{p.summary}</p>
               <div className={cn("mt-5 rounded-[10px] px-3 py-3", p.highlight ? "bg-white/[0.06]" : "bg-canvas")}>
                 {PRICING_LIVE && p.monthlyPriceUsd !== null ? (
-                  <p className="font-display text-3xl font-bold">${p.monthlyPriceUsd}/mo</p>
+                  <>
+                    <p className={cn("font-display text-3xl font-bold", p.highlight ? "text-white" : "text-ink")}>
+                      ${p.monthlyPriceUsd}
+                      <span className={cn("text-base font-semibold", p.highlight ? "text-fog" : "text-slate")}> /month</span>
+                    </p>
+                    <p className={cn("mt-0.5 text-xs", p.highlight ? "text-fog" : "text-slate")}>After a {days}-day free trial · no card needed to start</p>
+                  </>
                 ) : (
                   <>
                     <p className={cn("font-display text-xl font-bold", p.highlight ? "text-white" : "text-ink")}>{days}-day free trial</p>
@@ -63,7 +69,12 @@ export function Pricing() {
           ))}
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-5 text-slate">
-          Every plan starts with a {days}-day free trial, no card needed. Prices are being finalised and will be shown here before any payment is asked for.
+          Every plan starts with a {days}-day free trial, no card needed. Prices in US dollars, billed monthly; sales tax or VAT is added at checkout where it applies. Cancel any time.
+          New subscriptions can be refunded within 14 days of the first payment: see the{" "}
+          <Link href="/legal/refunds" className="underline underline-offset-2">
+            Refund &amp; cancellation policy
+          </Link>
+          . Payments are handled by Paddle.com, our reseller and Merchant of Record.
         </p>
       </div>
     </section>

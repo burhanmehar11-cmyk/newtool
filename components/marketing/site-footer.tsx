@@ -21,10 +21,11 @@ const cols = [
     ],
   },
   {
-    title: "Legal (drafts)",
+    title: "Legal",
     links: [
       { href: "/legal/terms", label: "Terms of service" },
       { href: "/legal/privacy", label: "Privacy policy" },
+      { href: "/legal/refunds", label: "Refund & cancellation" },
       { href: "/legal/acceptable-use", label: "Acceptable use" },
     ],
   },

@@ -31,7 +31,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost?",
-    a: `Every plan starts with a ${trialDays()}-day free trial, no card needed. Prices for the Starter, Growth and Agency plans will be announced soon. Usage is counted per business found with an email; failed work is never charged.`,
+    a: `Every plan starts with a ${trialDays()}-day free trial, no card needed. After that, Starter is $29, Growth $79 and Agency $199 a month (plus sales tax or VAT where it applies), cancel any time, with a 14-day money-back guarantee on your first payment. Usage is counted per business found with an email; failed work is never charged.`,
   },
   {
     q: "How does an agency organise its work?",
