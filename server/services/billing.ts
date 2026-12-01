@@ -1,6 +1,7 @@
 import "server-only";
 import { plans, type PlanId } from "@/config/plans";
 import { normalizePaddleEvent, verifyPaddleSignature } from "@/lib/billing/paddle";
+import { ipInCidrs, paddleIpsUrl, parsePaddleIps } from "@/lib/billing/paddle-ips";
 import { trialDays } from "@/lib/admin";
 import { requireWorkspace } from "@/server/auth";
 import type { Q } from "@/server/auth-store";
@@ -84,12 +85,41 @@ export async function getBilling() {
     trialEndsAt: info.trial_ends_at,
     trialDaysLeft: info.trial_days_left,
     account: info.account,
-    checkout: cfg.checkoutReady ? { clientToken: cfg.clientToken, environment: cfg.environment, prices: cfg.prices } : null,
+    // pwCustomer for Paddle Retain: the workspace's Paddle customer ID (ctm_…), only once Paddle has created one.
+    checkout: cfg.checkoutReady ? { clientToken: cfg.clientToken, environment: cfg.environment, prices: cfg.prices, paddleCustomerId: info.account?.customer_id && /^ctm_[a-z0-9]+$/i.test(info.account.customer_id) ? info.account.customer_id : null } : null,
     enforce: cfg.enforce,
   };
 }
 
 /* ------------------------------------------------------------ webhooks */
+
+// Paddle's webhook addresses, fetched from its /ips endpoint (the source of truth) and kept for an hour.
+let paddleIps: { env: string; at: number; cidrs: string[] } | null = null;
+
+async function currentPaddleIps(): Promise<string[] | null> {
+  const env = billingConfig().environment;
+  if (paddleIps && paddleIps.env === env && Date.now() - paddleIps.at < 3600_000) return paddleIps.cidrs;
+  const res = await fetch(paddleIpsUrl(env), { signal: AbortSignal.timeout(5000), cache: "no-store" }).catch(() => null);
+  const cidrs = res?.ok ? parsePaddleIps(await res.json().catch(() => null)) : null;
+  if (cidrs) {
+    paddleIps = { env, at: Date.now(), cidrs };
+    return cidrs;
+  }
+  // Paddle unreachable: keep using the last list we had for this environment, if any.
+  return paddleIps && paddleIps.env === env ? paddleIps.cidrs : null;
+}
+
+/**
+ * Only Paddle's published addresses may call the webhook. Set
+ * PADDLE_WEBHOOK_IP_CHECK=off only for local testing with simulated events.
+ */
+export async function webhookSourceAllowed(ip: string | null): Promise<{ ok: true } | { ok: false; status: number; note: string }> {
+  if (process.env.PADDLE_WEBHOOK_IP_CHECK?.trim() === "off") return { ok: true };
+  const cidrs = await currentPaddleIps();
+  // No list yet: answer 503 so Paddle retries later, rather than accepting an unchecked caller.
+  if (!cidrs) return { ok: false, status: 503, note: "Couldn't load Paddle's webhook IP list; try again." };
+  return ipInCidrs(ip, cidrs) ? { ok: true } : { ok: false, status: 403, note: "Not a Paddle webhook address." };
+}
 
 /** Handles a Paddle webhook: verify, store once, then apply. Returns the HTTP status to answer with. */
 export async function handlePaddleWebhook(raw: string, signature: string | null): Promise<{ status: number; note: string }> {

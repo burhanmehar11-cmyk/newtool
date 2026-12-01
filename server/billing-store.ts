@@ -54,10 +54,12 @@ export type BillingAccount = {
   manage_url: string | null;
   cancel_url: string | null;
   updated_at: string;
+  /** Paddle customer ID (ctm_…), used for Paddle Retain in checkout. */
+  customer_id: string | null;
 };
 
 export async function getAccount(q: Q, ws: string): Promise<BillingAccount | null> {
-  return (await q.query<BillingAccount>("select status, plan_id, period_ends_at, cancel_at, manage_url, cancel_url, updated_at from app.billing_accounts where workspace_id = $1", [ws])).rows[0] ?? null;
+  return (await q.query<BillingAccount>("select status, plan_id, period_ends_at, cancel_at, manage_url, cancel_url, updated_at, customer_id from app.billing_accounts where workspace_id = $1", [ws])).rows[0] ?? null;
 }
 
 /** Revenue from stored payments only. Amounts are in each currency's minor unit. */
