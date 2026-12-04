@@ -94,10 +94,10 @@ export const QUICK_PICKS: QuickPick[] = [
     icon: "card",
     title: "My free trial and plans",
     answer: [
-      "Every account starts with a free trial, no card needed.",
-      "Paid plans: Starter $29, Growth $79, Agency $199 a month (plus tax where it applies). Choose one in Billing; nothing is charged until you do.",
-      "Cancel any time from Billing; you keep access until the end of the paid month. First payments can be refunded within 14 days.",
-      "Billing shows your current plan.",
+      "Every account starts with a 14-day free trial, no card needed.",
+      "Paid plans are coming soon. Nothing is charged, and nothing ever will be unless you choose a paid plan yourself.",
+      "Trial workspaces can find 200 businesses a month (resets on the 1st).",
+      "Billing shows how many trial days you have left.",
     ],
     topic: "billing",
     subject: "Question about my plan",
@@ -134,6 +134,6 @@ Locenti is a prospecting and cold-email tool for agencies and freelancers who se
 Main pages (sidebar): Dashboard (pipeline and setup checklist), Discover (search Google Maps by business type and city; only businesses showing a public email; filters: email, phone, website, minimum rating, minimum reviews, open only; keeps searching nearby areas until it has the number asked for; charged one unit per business returned with an email), Leads (saved businesses, website research, notes, CSV import and export, "Find missing emails"), Campaigns (pick leads, AI writes a personal first email per lead from its website research and your offer; optional follow-ups; review and approve, nothing sent before approval; pause, resume, edit, delete), Inbox (replies sorted into interested, not interested, out of office; reply from Gmail), Analytics (sent, reply rate per campaign), Mailboxes (Add mailbox: Gmail / Google Workspace with an App Password, Zoho, Hostinger or custom IMAP/SMTP; Test connection; send a test email; daily limit; reply tracking over IMAP), Agent (connect your own AI app over MCP; it can't send), Team (invite admins, members, viewers), Billing (plan and trial), Settings (offer, signature, Suppression tab = do-not-contact list), Help & Support (this page).
 The bell on the workspace card shows notifications. "Take the tour" on the Dashboard explains each page.
 Sending: emails go from the user's own mailbox over SMTP within the campaign's days and hours and the mailbox's daily limit (default 25, max 200), a varying 3 to 9 minutes apart and at most a third of the daily limit in any hour (at least 3, at most 15), so a day's emails are spread out. Replies stop follow-ups for that person. Every campaign email includes the sender's business address and an unsubscribe link.
-Trial: free, no card; trial workspaces can find 200 businesses a month (resets on the 1st). Paid plans, billed monthly in USD through Paddle (Merchant of Record): Starter $29, Growth $79, Agency $199 a month, plus sales tax/VAT where it applies. Cancel any time (access until the end of the paid month); 14-day money-back guarantee on the first payment (Refund & cancellation policy at /legal/refunds).
+Trial: 14 days free, no card; trial workspaces can find 200 businesses a month (resets on the 1st). Paid plans are coming soon: there are no prices yet and nothing can be bought or charged. If someone asks about prices, say paid plans are coming soon and the free trial needs no card.
 Contact: the team answers support requests, usually within a day; email hello@locenti.com.
 `;

@@ -16,8 +16,12 @@ export const CURRENT_MILESTONE = "M1" as const;
 /** M2 flips this when real trial entitlements work. Controls "Start free" vs "Explore demo". */
 export const SIGNUP_OPEN = false;
 
-/** Owner-approved prices (Dec 2026, matching the Paddle catalog) are shown on the site. */
-export const PRICING_LIVE = true;
+/**
+ * Paid plans can be bought: prices, checkout and payment wording are shown.
+ * Off while billing is "coming soon": everyone gets the free trial (TRIAL_DAYS,
+ * 14 by default), the site shows no prices and nothing can be charged.
+ */
+export const PRICING_LIVE = false;
 
 export const features = {
   discovery: { label: "Business discovery (OpenStreetMap)", availability: "beta", target: "M2" },

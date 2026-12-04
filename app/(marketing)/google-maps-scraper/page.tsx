@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleShell, CtaBox, DataTable, NextReading, SampleLabel } from "@/components/marketing/articles/article-shell";
+import { PRICING_LIVE } from "@/config/milestone";
 import { plans } from "@/config/plans";
 import { trialDays } from "@/lib/admin";
 import { resource } from "@/lib/resources";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { type: "article", title: "Google Maps Scraper for Local Business Leads | Locenti", url: page.path },
 };
 
-const starter = plans.find((p) => p.id === "starter")?.monthlyPriceUsd;
+const starter = PRICING_LIVE ? plans.find((p) => p.id === "starter")?.monthlyPriceUsd : null;
 
 export default function GoogleMapsScraperPage() {
   return (
@@ -111,7 +112,7 @@ export default function GoogleMapsScraperPage() {
         <li>Each email in the results links to the page it was found on. Check the ones you like, then save the businesses worth contacting.</li>
       </ol>
       <p>
-        Each business returned uses one unit. Trial workspaces can find 200 businesses a month.{starter ? ` Paid plans start at $${starter} a month.` : ""} After saving, Locenti can research each website (what it shows, and what&apos;s missing, like online booking) and draft a
+        Each business returned uses one unit. Trial workspaces can find 200 businesses a month.{starter ? ` Paid plans start at $${starter} a month.` : " Paid plans are coming soon."} After saving, Locenti can research each website (what it shows, and what&apos;s missing, like online booking) and draft a
         personal first email that you review and approve before anything is sent from your own mailbox.
       </p>
 

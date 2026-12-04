@@ -3,6 +3,8 @@ import { plans, type PlanId } from "@/config/plans";
 import { normalizePaddleEvent, verifyPaddleSignature } from "@/lib/billing/paddle";
 import { ipInCidrs, paddleIpsUrl, parsePaddleIps } from "@/lib/billing/paddle-ips";
 import { trialDays } from "@/lib/admin";
+import { brand } from "@/config/brand";
+import { PRICING_LIVE } from "@/config/milestone";
 import { requireWorkspace } from "@/server/auth";
 import type { Q } from "@/server/auth-store";
 import { withService } from "@/server/db";
@@ -52,8 +54,9 @@ export async function accessProblem(workspaceId: string): Promise<string | null>
       )
     ).rows[0];
     if (!w) return null;
-    if (w.plan === "lapsed") return "Your subscription has ended. Choose a plan in Billing to keep finding and emailing leads; your data is safe.";
-    if (w.ended) return "Your free trial has ended. Choose a plan in Billing to keep finding and emailing leads; your data is safe.";
+    const next = PRICING_LIVE ? "Choose a plan in Billing" : `Paid plans are coming soon; email ${brand.supportEmail}`;
+    if (w.plan === "lapsed") return `Your subscription has ended. ${next} to keep finding and emailing leads; your data is safe.`;
+    if (w.ended) return `Your free trial has ended. ${next} to keep finding and emailing leads; your data is safe.`;
     return null;
   } catch {
     return null; // never block on a billing lookup failure
@@ -86,7 +89,7 @@ export async function getBilling() {
     trialDaysLeft: info.trial_days_left,
     account: info.account,
     // pwCustomer for Paddle Retain: the workspace's Paddle customer ID (ctm_…), only once Paddle has created one.
-    checkout: cfg.checkoutReady ? { clientToken: cfg.clientToken, environment: cfg.environment, prices: cfg.prices, paddleCustomerId: info.account?.customer_id && /^ctm_[a-z0-9]+$/i.test(info.account.customer_id) ? info.account.customer_id : null } : null,
+    checkout: PRICING_LIVE && cfg.checkoutReady ? { clientToken: cfg.clientToken, environment: cfg.environment, prices: cfg.prices, paddleCustomerId: info.account?.customer_id && /^ctm_[a-z0-9]+$/i.test(info.account.customer_id) ? info.account.customer_id : null } : null,
     enforce: cfg.enforce,
   };
 }

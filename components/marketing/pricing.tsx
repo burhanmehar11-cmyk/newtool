@@ -69,12 +69,18 @@ export function Pricing() {
           ))}
         </div>
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-5 text-slate">
-          Every plan starts with a {days}-day free trial, no card needed. Prices in US dollars, billed monthly; sales tax or VAT is added at checkout where it applies. Cancel any time.
-          New subscriptions can be refunded within 14 days of the first payment: see the{" "}
-          <Link href="/legal/refunds" className="underline underline-offset-2">
-            Refund &amp; cancellation policy
-          </Link>
-          . Payments are handled by Paddle.com, our reseller and Merchant of Record.
+          {PRICING_LIVE ? (
+            <>
+              Every plan starts with a {days}-day free trial, no card needed. Prices in US dollars, billed monthly; sales tax or VAT is added at checkout where it applies. Cancel any time.
+              New subscriptions can be refunded within 14 days of the first payment: see the{" "}
+              <Link href="/legal/refunds" className="underline underline-offset-2">
+                Refund &amp; cancellation policy
+              </Link>
+              .
+            </>
+          ) : (
+            <>Start with a {days}-day free trial: no card needed and nothing to pay. Paid plans are coming soon, and nothing is ever charged unless you choose one.</>
+          )}
         </p>
       </div>
     </section>

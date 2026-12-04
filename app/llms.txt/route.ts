@@ -3,6 +3,7 @@ import { faqs } from "@/lib/faq";
 import { trialDays } from "@/lib/admin";
 import { plans } from "@/config/plans";
 import { RESOURCES } from "@/lib/resources";
+import { PRICING_LIVE } from "@/config/milestone";
 
 /**
  * /llms.txt: a plain-text summary of Locenti for AI assistants and AI search
@@ -16,7 +17,7 @@ export function GET() {
 
 Website: ${site}
 Contact: ${brand.supportEmail}
-Pricing: every plan starts with a ${trialDays()}-day free trial, no card needed. Then ${plans.map((p) => `${p.name} $${p.monthlyPriceUsd}/month`).join(", ")}.
+Pricing: ${PRICING_LIVE ? `every plan starts with a ${trialDays()}-day free trial, no card needed. Then ${plans.map((p) => `${p.name} $${p.monthlyPriceUsd}/month`).join(", ")}.` : `${trialDays()}-day free trial, no card needed and nothing to pay. Paid plans are coming soon.`}
 
 ## How it works
 
@@ -43,8 +44,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 - [Pricing](${site}/#pricing)
 - [Guides](${site}/guides)
 ${RESOURCES.map((r) => `- [${r.title}](${site}${r.path}): ${r.description}`).join("\n")}
-- [Refund & cancellation policy](${site}/legal/refunds)
-- [Privacy policy](${site}/legal/privacy)
+${PRICING_LIVE ? `- [Refund & cancellation policy](${site}/legal/refunds)\n` : ""}- [Privacy policy](${site}/legal/privacy)
 - [Terms of service](${site}/legal/terms)
 - [Acceptable use](${site}/legal/acceptable-use)
 `;

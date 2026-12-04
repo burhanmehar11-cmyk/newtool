@@ -9,7 +9,14 @@ describe("homepage structured data", () => {
   it("describes the company, the website, the product and the FAQ", () => {
     expect(d["@graph"].map((x) => x["@type"])).toEqual(["Organization", "WebSite", "SoftwareApplication", "FAQPage"]);
     expect(byType("Organization")).toMatchObject({ name: "Locenti", logo: expect.stringMatching(/\/brand\/locentio-logo-512\.png$/) });
-    expect(byType("SoftwareApplication")).toMatchObject({ applicationCategory: "BusinessApplication", offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: "29", highPrice: "199", offerCount: 3 } });
+    // Paid plans are "coming soon": the only offer is the free trial, with no plan prices.
+    expect(byType("SoftwareApplication")).toMatchObject({ applicationCategory: "BusinessApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } });
+  });
+
+  it("doesn't quote plan prices or a payment provider while paid plans are coming soon", async () => {
+    const { legalDocs } = await import("@/app/(marketing)/legal/[doc]/docs");
+    const text = [JSON.stringify(d), JSON.stringify(legalDocs), faqs.map((f) => f.a).join(" ")].join(" ");
+    expect(text).not.toMatch(/Paddle|\$29|\$79|\$199/);
   });
 
   it("gives search engines exactly the FAQ shown on the page", () => {

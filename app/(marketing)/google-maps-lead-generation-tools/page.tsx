@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleShell, CtaBox, DataTable, NextReading } from "@/components/marketing/articles/article-shell";
+import { PRICING_LIVE } from "@/config/milestone";
 import { plans } from "@/config/plans";
 import { trialDays } from "@/lib/admin";
 import { formatResourceDate, resource } from "@/lib/resources";
@@ -67,7 +68,7 @@ export default function LeadToolsPage() {
           [
             "Locenti",
             "Freelancers and small agencies pitching local businesses",
-            `Monthly plan: Starter $${price("starter")}, Growth $${price("growth")}, Agency $${price("agency")}; one unit per business returned`,
+            PRICING_LIVE ? `Monthly plan: Starter $${price("starter")}, Growth $${price("growth")}, Agency $${price("agency")}; one unit per business returned` : "Free trial now; paid plans coming soon (one unit per business returned)",
             `${trialDays()}-day free trial, no card; 200 businesses a month on the trial`,
             "Public emails from the business's own website, labelled role or named, linked to the page found on",
             "CSV (11 columns)",

@@ -1,4 +1,5 @@
 import { brand } from "@/config/brand";
+import { PRICING_LIVE } from "@/config/milestone";
 import { plans } from "@/config/plans";
 import { faqs } from "@/lib/faq";
 import { trialDays } from "@/lib/admin";
@@ -47,14 +48,16 @@ export function homepageJsonLd() {
           "Team workspaces with admin, member and viewer roles",
           "CSV import and export, REST API, webhooks and MCP for AI agents",
         ],
-        offers: {
-          "@type": "AggregateOffer",
-          priceCurrency: "USD",
-          lowPrice: String(Math.min(...plans.map((p) => p.monthlyPriceUsd ?? Infinity))),
-          highPrice: String(Math.max(...plans.map((p) => p.monthlyPriceUsd ?? 0))),
-          offerCount: plans.length,
-          description: `${trialDays()}-day free trial, no card needed. Then ${plans.map((p) => `${p.name} $${p.monthlyPriceUsd}/month`).join(", ")}.`,
-        },
+        offers: PRICING_LIVE
+          ? {
+              "@type": "AggregateOffer",
+              priceCurrency: "USD",
+              lowPrice: String(Math.min(...plans.map((p) => p.monthlyPriceUsd ?? Infinity))),
+              highPrice: String(Math.max(...plans.map((p) => p.monthlyPriceUsd ?? 0))),
+              offerCount: plans.length,
+              description: `${trialDays()}-day free trial, no card needed. Then ${plans.map((p) => `${p.name} $${p.monthlyPriceUsd}/month`).join(", ")}.`,
+            }
+          : { "@type": "Offer", price: "0", priceCurrency: "USD", description: `${trialDays()}-day free trial, no card needed. Paid plans coming soon.` },
         publisher: { "@id": `${url}#organization` },
       },
       {

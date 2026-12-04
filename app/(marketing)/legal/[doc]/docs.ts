@@ -1,4 +1,5 @@
 import { brand } from "@/config/brand";
+import { trialDays } from "@/lib/admin";
 
 /**
  * Published legal pages. Owner, contact and address come from brand config
@@ -7,7 +8,7 @@ import { brand } from "@/config/brand";
  * the scopes the app requests (lib/auth/oidc.ts; mailboxes use App Passwords, not Gmail scopes).
  */
 
-export const LEGAL_UPDATED = "December 1, 2026";
+export const LEGAL_UPDATED = "December 4, 2026";
 
 type Doc = { title: string; intro: string; sections: { h: string; p: string[] }[] };
 
@@ -81,7 +82,7 @@ export const legalDocs: Record<string, Doc> = {
       {
         h: "6. Who we share information with",
         p: [
-          "Service providers that process data for us to run the Service: Vercel (hosting), Neon (database), Google (sign-in, Google Maps Places API and, if enabled, the Gemini API), OpenStreetMap services (the search area and business type you enter), and our email delivery provider for account emails. If you buy a plan, Paddle.com (our reseller and Merchant of Record) processes the payment and your billing details under its own privacy policy; we receive your subscription status and a customer ID, not your card details.",
+          "Service providers that process data for us to run the Service: Vercel (hosting), Neon (database), Google (sign-in, Google Maps Places API and, if enabled, the Gemini API), OpenStreetMap services (the search area and business type you enter), and our email delivery provider for account emails. We don't take payments yet; before paid plans open, we will update this policy to name the company that processes them.",
           "Business websites you research receive a normal web request from our server, identified as a bot.",
           "We may disclose information if required by law, to protect rights and safety, or as part of a merger or acquisition, in which case this policy continues to apply to it.",
           "We do not sell or rent personal information.",
@@ -181,12 +182,11 @@ export const legalDocs: Record<string, Doc> = {
         p: ["AI-written drafts are suggestions. Review every message before you approve it; you are responsible for what you send."],
       },
       {
-        h: "7. Plans, payment and cancellation",
+        h: "7. Free trial and paid plans",
         p: [
-          "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries related to payment and handles returns. Paddle's Buyer Terms (https://www.paddle.com/legal/checkout-buyer-terms) apply to your purchase.",
-          "Plans and prices are shown on our pricing page (Starter, Growth and Agency, billed monthly in US dollars). Sales tax or VAT is added at checkout where it applies. Every workspace starts with a free trial; no card is needed for the trial, and you are only charged if you choose a plan.",
-          "Subscriptions renew automatically each month until cancelled. You can cancel at any time from Billing in the app (or by emailing us); you keep access until the end of the period you have paid for and are not charged again.",
-          "If we change a plan's price, we will tell you at least 30 days before it applies to your subscription, and you can cancel before then.",
+          `Every workspace starts with a free ${trialDays()}-day trial. No card is needed and nothing is charged.`,
+          "Paid plans are not available yet. Before they open, we will publish their prices and payment terms on our pricing page and in these terms. You will only ever be charged if you choose a paid plan yourself.",
+          "Once paid plans open, subscriptions will renew each month until cancelled, and you will be able to cancel at any time and keep access until the end of the period you have paid for.",
           "Refunds are described in our Refund & cancellation policy (https://locenti.com/legal/refunds).",
         ],
       },
@@ -215,11 +215,11 @@ export const legalDocs: Record<string, Doc> = {
   },
   refunds: {
     title: "Refund & cancellation policy",
-    intro: `How cancelling and refunds work for ${name} subscriptions. Payments are processed by Paddle.com, our reseller and Merchant of Record, so refunds are issued by Paddle to your original payment method.`,
+    intro: `${name} doesn't charge anyone yet: every workspace is on the free trial while paid plans are coming soon, so there is nothing to cancel or refund today. This policy sets out how cancelling and refunds will work once paid plans open.`,
     sections: [
       {
         h: "1. Free trial",
-        p: ["Every workspace starts with a free trial. No card is needed and nothing is charged during the trial. If you don't choose a plan, the trial simply ends; your data stays available to view."],
+        p: [`Every workspace starts with a free ${trialDays()}-day trial. No card is needed and nothing is charged during the trial. If you don't choose a plan, the trial simply ends; your data stays available to view.`],
       },
       {
         h: "2. Cancelling",
@@ -233,13 +233,13 @@ export const legalDocs: Record<string, Doc> = {
         p: [
           `If you are not happy with ${name}, ask for a refund within 14 days of your first payment for a plan and we will refund that payment in full, no questions asked.`,
           "Monthly renewals after the first payment are not refunded, but you can cancel at any time to stop the next renewal.",
-          "We may also refund in other cases, for example a duplicate charge or a charge made after you cancelled. Nothing in this policy limits any refund right you have under the consumer law where you live, or under Paddle's Buyer Terms.",
+          "We may also refund in other cases, for example a duplicate charge or a charge made after you cancelled. Nothing in this policy limits any refund right you have under the consumer law where you live.",
         ],
       },
       {
         h: "4. How to ask for a refund",
         p: [
-          `Email ${email} from the address on your account with the receipt or order number, or contact Paddle through the link in your receipt (https://paddle.net). Refunds go back to the original payment method, usually within 5 to 10 business days depending on your bank.`,
+          `Email ${email} from the address on your account with the receipt or order number. Refunds go back to the original payment method, usually within 5 to 10 business days depending on your bank.`,
         ],
       },
       {

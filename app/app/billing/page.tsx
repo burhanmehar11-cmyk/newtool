@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
+import { brand } from "@/config/brand";
+import { PRICING_LIVE } from "@/config/milestone";
 import { Badge } from "@/components/ui/badge";
 import { plans } from "@/config/plans";
 import { CheckoutButton } from "@/features/billing/checkout-button";
@@ -37,6 +39,23 @@ async function Billing() {
         </p>
       </div>
 
+      {!PRICING_LIVE ? (
+        <section className="card mb-5 flex gap-3 p-5">
+          <Sparkles aria-hidden className="mt-0.5 size-5 shrink-0 text-green" />
+          <div>
+            <h2 className="font-display text-base font-semibold text-ink">Paid plans are coming soon</h2>
+            <p className="mt-1 text-sm leading-6 text-slate">
+              {b.plan === "trial" && b.trialDaysLeft > 0
+                ? `You're on the free trial, with ${b.trialDaysLeft} ${b.trialDaysLeft === 1 ? "day" : "days"} left. `
+                : b.plan === "trial"
+                  ? `Your free trial has ended. Email ${brand.supportEmail} if you'd like to keep going. `
+                  : ""}
+              Nothing is charged and no card is needed. You&apos;ll only ever pay if you choose a paid plan yourself once they open.
+            </p>
+          </div>
+        </section>
+      ) : null}
+
       <div className="grid gap-4 lg:grid-cols-3">
         {plans.map((p) => {
           const priceId = b.checkout?.prices[p.id] ?? null;
@@ -48,7 +67,7 @@ async function Billing() {
                 {isCurrent ? <Badge tone="green">Current plan</Badge> : p.highlight ? <Badge tone="info">Popular</Badge> : null}
               </div>
               <p className="mt-1.5 min-h-10 text-sm text-slate">{p.summary}</p>
-              <p className="mt-4 font-display text-2xl font-bold text-ink">{p.monthlyPriceUsd !== null ? `$${p.monthlyPriceUsd}/mo` : <span className="text-base font-medium text-slate">Price shown at checkout</span>}</p>
+              <p className="mt-4 font-display text-2xl font-bold text-ink">{PRICING_LIVE && p.monthlyPriceUsd !== null ? `$${p.monthlyPriceUsd}/mo` : <span className="text-base font-medium text-slate">{PRICING_LIVE ? "Price shown at checkout" : "Coming soon"}</span>}</p>
               <ul className="mt-4 flex-1 space-y-2 text-sm text-ink">
                 <li className="flex gap-2"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-green" /> {p.monthlyGrant.discovery.toLocaleString("en-US")} businesses found a month</li>
                 <li className="flex gap-2"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-green" /> {p.monthlyGrant.ai.toLocaleString("en-US")} AI-written briefs and emails a month</li>
@@ -58,7 +77,9 @@ async function Billing() {
                 ))}
               </ul>
               <div className="mt-6">
-                {isCurrent ? (
+                {!PRICING_LIVE ? (
+                  <p className="text-center text-xs text-slate">Coming soon</p>
+                ) : isCurrent ? (
                   <p className="text-center text-sm text-slate">You&apos;re on this plan.</p>
                 ) : !b.canManage ? (
                   <p className="text-center text-xs text-slate">Only owners and admins can change the plan.</p>
@@ -85,7 +106,7 @@ async function Billing() {
           </div>
         </section>
       ) : null}
-      <p className="mt-5 text-xs leading-5 text-slate">Switching plans opens a new checkout; cancel the old subscription from the link above once the new one is active.</p>
+      {PRICING_LIVE ? <p className="mt-5 text-xs leading-5 text-slate">Switching plans opens a new checkout; cancel the old subscription from the link above once the new one is active.</p> : null}
     </div>
   );
 }
