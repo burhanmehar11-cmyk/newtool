@@ -8,6 +8,7 @@ import { Signature } from "@/components/marketing/signature";
 import { Capabilities } from "@/components/marketing/capabilities";
 import { UseCases } from "@/components/marketing/use-cases";
 import { Pricing } from "@/components/marketing/pricing";
+import { LeadFinderSection } from "@/components/marketing/lead-finder-section";
 import { Faq, FinalCta } from "@/components/marketing/faq";
 import type { Metadata } from "next";
 import { brand } from "@/config/brand";
@@ -29,6 +30,7 @@ export default function HomePage() {
       <ProofBand />
       <AudienceStrip />
       <Workflow />
+      <LeadFinderSection />
       <AiSection />
       <ProductTour />
       <ReplyFlow />

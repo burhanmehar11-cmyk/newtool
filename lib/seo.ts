@@ -70,3 +70,34 @@ export function homepageJsonLd() {
 export function jsonLdScript(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/**
+ * Article + visible breadcrumb structured data for a guide or buyer page.
+ * `crumbs` are the visible breadcrumb trail after "Home" (last = this page).
+ */
+export function articleJsonLd(p: { path: string; title: string; description: string; published: string; updated: string; crumbs: { name: string; path: string }[] }) {
+  const url = brand.siteUrl.replace(/\/$/, "");
+  const pageUrl = `${url}${p.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${pageUrl}#article`,
+        headline: p.title,
+        description: p.description,
+        url: pageUrl,
+        mainEntityOfPage: pageUrl,
+        datePublished: p.published,
+        dateModified: p.updated,
+        inLanguage: "en",
+        author: { "@type": "Organization", name: `${brand.name} team`, url },
+        publisher: { "@type": "Organization", "@id": `${url}#organization`, name: brand.name, url },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [{ name: "Home", path: "/" }, ...p.crumbs].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${url}${c.path}` })),
+      },
+    ],
+  };
+}

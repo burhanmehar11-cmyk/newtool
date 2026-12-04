@@ -9,6 +9,7 @@ const cols = [
       { href: "/#product", label: "Product" },
       { href: "/#how-it-works", label: "How it works" },
       { href: "/#pricing", label: "Pricing" },
+      { href: "/google-maps-scraper", label: "Google Maps lead finder" },
     ],
   },
   {
@@ -16,6 +17,7 @@ const cols = [
     links: [
       { href: "/#agencies", label: "For agencies" },
       { href: "/#faq", label: "FAQ" },
+      { href: "/guides", label: "Guides" },
       { href: "/brand", label: "Brand guide" },
       { href: "/sign-in", label: "Sign in" },
     ],

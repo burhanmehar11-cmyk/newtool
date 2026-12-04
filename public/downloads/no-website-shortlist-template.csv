@@ -1,0 +1,4 @@
+Business,Listing URL,Website listed on Maps?,Site found elsewhere (URL or none),Evidence,Date checked,Business contact,Needs a website?,Next action
+"SAMPLE: Golden Shears Salon (fictional)",https://maps.google.com/?cid=SAMPLE1,No,none,"No site in name search; Instagram has no link in bio",2026-12-04,"Phone on listing",Yes,"Call to ask how clients book"
+"SAMPLE: Studio Nine Hair (fictional)",https://maps.google.com/?cid=SAMPLE2,No,https://booking-platform.example/studio-nine,"Booking page on a salon booking platform, linked from Instagram",2026-12-04,"Booking page message",Maybe,"Pitch a simple site that keeps their booking link"
+"SAMPLE: Maple Barbers (fictional)",https://maps.google.com/?cid=SAMPLE3,No,https://maplebarbers.example,"Own website found in name search (not added to listing)",2026-12-04,"hello@maplebarbers.example on site",No,"Drop: already has a site (suggest adding it to their listing)"
